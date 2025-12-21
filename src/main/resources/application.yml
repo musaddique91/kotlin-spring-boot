@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: mvx-ecom
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecom
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20        # max active connections
+      minimum-idle: 5              # minimum idle connections
+      idle-timeout: 300000         # 5 minutes
+      max-lifetime: 1800000        # 30 minutes
+      connection-timeout: 30000    # 30 seconds to get connection
+      pool-name: EcomPool
+
+  jpa:
+    hibernate:
+      ddl-auto: update              # validate / update / create / create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
